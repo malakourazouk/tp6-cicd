@@ -10,7 +10,7 @@ def home():
 
 @app.route("/health")
 def health():
-    return "ko", 200
+    return "ok", 200
 
 @app.route("/charge")
 def charge():
