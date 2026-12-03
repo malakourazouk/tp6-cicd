@@ -11,6 +11,7 @@ permissions:
   packages: write
 
 jobs:
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +27,17 @@ jobs:
       - name: Exécuter les tests
         run: python -m pytest -q
         working-directory: flask-app
+
+  lint:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+
+      - name: Vérifier le chart Helm
+        run: helm lint ./flask-chart
 
   build:
     needs: test
@@ -50,7 +62,7 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.sha }}
 
   deploy:
-    needs: build
+    needs: [build, lint]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -75,3 +87,4 @@ jobs:
           kubectl port-forward svc/flask 8080:80 &
           sleep 3
           curl -f http://localhost:8080/health
+
