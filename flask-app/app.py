@@ -3,7 +3,7 @@ from flask import Flask
 import socket
 
 app = Flask(__name__)
-
+# Modification pour tester le Pull Request
 @app.route("/")
 def home():
     return f"Bonjour depuis le conteneur Flask : {socket.gethostname()} !\n"
